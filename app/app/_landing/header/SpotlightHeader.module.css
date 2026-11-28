@@ -55,19 +55,10 @@
 
 /* A lot outline with a lit interior. */
 .mark {
-  position: relative;
-  width: 14px;
-  height: 16px;
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  border-radius: 2px;
-}
-
-.mark::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 1px;
-  background: #ff7a55;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  object-fit: contain;
 }
 
 .stage {
