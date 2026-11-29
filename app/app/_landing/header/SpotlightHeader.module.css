@@ -38,6 +38,7 @@
 
 .wordmark {
   position: absolute;
+  z-index: 1;
   left: clamp(16px, 4vw, 56px);
   top: calc(var(--bar-y) + var(--bar-h) / 2);
   transform: translateY(-50%);
