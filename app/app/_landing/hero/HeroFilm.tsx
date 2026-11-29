@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { PINS, TRACKS, focusX, trackAt } from "./pins";
 import styles from "./hero.module.css";
@@ -21,22 +22,32 @@ export function HeroFilm() {
     if (!hero || !video) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const narrow = window.matchMedia("(max-width: 900px)").matches;
-    video.src = narrow ? "/hero/neighborhood-720.mp4" : "/hero/neighborhood-1080.mp4";
+    let visible = true;
+    let loaded = false;
+    video.loop = !reduced;
 
-    if (reduced) {
-      video.loop = false;
-      const rest = () => {
-        video.currentTime = STILL_AT;
-      };
-      video.addEventListener("loadeddata", rest, { once: true });
-    } else {
-      video.play().catch(() => {
-        // Autoplay blocked (e.g. low-power mode): the poster stays and no cards show.
-      });
-    }
+    const loadFilm = () => {
+      if (loaded) return;
+      loaded = true;
+      video.src = narrow ? "/hero/neighborhood-720.mp4" : "/hero/neighborhood-1080.mp4";
+      video.load();
+      video.addEventListener("loadeddata", () => video.classList.add(styles.ready), { once: true });
+
+      if (reduced) {
+        const rest = () => {
+          video.currentTime = STILL_AT;
+        };
+        video.addEventListener("loadeddata", rest, { once: true });
+      } else if (visible) {
+        video.play().catch(() => {
+          // Autoplay blocked (e.g. low-power mode): the poster stays and no cards show.
+        });
+      }
+    };
+
+    const loadTimer = window.setTimeout(loadFilm, 3000);
 
     let raf = 0;
-    let visible = true;
     const shown = PINS.map(() => false);
 
     const frame = () => {
@@ -79,7 +90,7 @@ export function HeroFilm() {
       visible = entry.isIntersecting;
       cancelAnimationFrame(raf);
       if (visible) {
-        if (!reduced) video.play().catch(() => {});
+        if (loaded && !reduced) video.play().catch(() => {});
         raf = requestAnimationFrame(frame);
       } else video.pause();
     });
@@ -87,6 +98,7 @@ export function HeroFilm() {
 
     return () => {
       observer.disconnect();
+      window.clearTimeout(loadTimer);
       cancelAnimationFrame(raf);
       video.pause();
     };
@@ -94,14 +106,22 @@ export function HeroFilm() {
 
   return (
     <section ref={heroRef} id="top" className={styles.hero} aria-labelledby="hero-title">
+      <Image
+        className={styles.poster}
+        src="/hero/neighborhood-poster.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+      />
       <video
         ref={videoRef}
         className={styles.video}
-        poster="/hero/neighborhood-poster.jpg"
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
       />
       <div className={styles.scrim} aria-hidden="true" />

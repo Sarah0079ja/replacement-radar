@@ -1,11 +1,15 @@
+import dynamic from "next/dynamic";
 import { SpotlightHeader } from "./_landing/header/SpotlightHeader";
 import { HeroFilm } from "./_landing/hero/HeroFilm";
-import { HowItWorks } from "./_landing/how/HowItWorks";
-import { FinalCta, LandingFooter, Pricing } from "./_landing/pricing/Pricing";
-import { ProductProof } from "./_landing/proof/ProductProof";
-import { WorkTheList } from "./_landing/work/WorkTheList";
 import { LeadCostPromo } from "./_landing/lead-cost/LeadCostPromo";
 import styles from "./_landing/landing.module.css";
+
+const HowItWorks = dynamic(() => import("./_landing/how/HowItWorks").then((module) => module.HowItWorks));
+const Pricing = dynamic(() => import("./_landing/pricing/Pricing").then((module) => module.Pricing));
+const ProductProof = dynamic(() => import("./_landing/proof/ProductProof").then((module) => module.ProductProof));
+const WorkTheList = dynamic(() => import("./_landing/work/WorkTheList").then((module) => module.WorkTheList));
+const LandingFooter = dynamic(() => import("./_landing/pricing/Pricing").then((module) => module.LandingFooter));
+const FinalCta = dynamic(() => import("./_landing/pricing/Pricing").then((module) => module.FinalCta));
 
 export const metadata: Metadata = {
   title: "HVAC Prospecting Software | ResponseHVAC",
