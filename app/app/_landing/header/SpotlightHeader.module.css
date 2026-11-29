@@ -31,7 +31,7 @@
   inset: 0 0 auto;
   z-index: 50;
   height: calc((var(--bar-top) + 140) * var(--u));
-  overflow: hidden;
+  overflow: clip;
   pointer-events: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -51,6 +51,11 @@
   text-decoration: none;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
   pointer-events: auto;
+}
+
+.quiet .wordmark {
+  color: #0d3b3e;
+  text-shadow: none;
 }
 
 /* A lot outline with a lit interior. */

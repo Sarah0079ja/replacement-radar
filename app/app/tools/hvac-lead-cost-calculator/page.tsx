@@ -62,7 +62,6 @@ export default function HvacLeadCostCalculatorPage() {
             <p className={styles.eyebrow}>FREE HVAC MARKETING TOOL</p>
             <h1 id="calculator-title">Free HVAC Lead Cost &amp; ROI Calculator</h1>
             <p className={styles.heroCopy}>Calculate what you are spending to acquire HVAC customers, understand your marketing profitability, and see whether your lead generation strategy is producing a positive return.</p>
-            <p className={styles.assumptionNote}>All defaults are illustrative assumptions, not verified industry benchmarks.</p>
           </div>
         </section>
 
@@ -94,7 +93,7 @@ export default function HvacLeadCostCalculatorPage() {
             <p className={styles.eyebrow}>ANOTHER WAY TO BUILD A PIPELINE</p>
             <h2 id="alternative-title">What if buying leads wasn&apos;t your only option?</h2>
             <p>Purchased inbound leads are one way to find work. ResponseHVAC helps HVAC contractors proactively identify residential properties that may be worth contacting for replacement opportunities, using available property and HVAC-related evidence to help decide what to work first.</p>
-            <p>Opportunities are not guaranteed, exclusive, or proof that a home needs replacement. They are a prospecting input your team can evaluate and verify.</p>
+            <p>Build your own pipeline with property-based prospecting. Identify potential HVAC replacement opportunities, prioritize your outreach and take control of your customer acquisition strategy.</p>
           </div>
           <div className={styles.productActions}>
             <Link href="/" className={styles.primaryCta}>Explore ResponseHVAC <span aria-hidden="true">→</span></Link>

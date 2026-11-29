@@ -16,6 +16,7 @@ const GROUPS = [
       { label: "Pricing", href: "/pricing" },
       { label: "How we know", href: "/how-we-know" },
         { label: "Resources", href: "/resources" },
+        { label: "Free HVAC Lead Cost Calculator", href: "/tools/hvac-lead-cost-calculator" },
         { label: "Privacy Policy", href: "/privacy" },
         { label: "Terms of Service", href: "/terms" },
     ],

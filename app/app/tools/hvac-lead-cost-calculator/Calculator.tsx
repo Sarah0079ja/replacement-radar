@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
+import { BrandLogo } from "../../components/BrandLogo";
 import styles from "./calculator.module.css";
 
 type FieldKey = "leadCost" | "monthlyLeads" | "conversionRate" | "installationRevenue" | "grossMargin" | "additionalExpenses";
@@ -66,7 +68,11 @@ export function Calculator() {
     const roas = monthlyLeadSpend > 0 ? revenue / monthlyLeadSpend : null;
     const breakEvenConversion = monthlyLeads * installationRevenue * grossMargin > 0 ? (totalMarketing / (monthlyLeads * installationRevenue * grossMargin)) * 100 : null;
     const breakEvenLeadCost = monthlyLeads > 0 ? installationRevenue * grossMargin * conversionRate - additionalExpenses / monthlyLeads : null;
-    return { monthlyLeadSpend, totalMarketing, customers, cac, revenue, grossProfit, contribution, roi, roas, breakEvenConversion, breakEvenLeadCost };
+    const subscriptionCost = 99;
+    const monthlyDifference = monthlyLeadSpend - subscriptionCost;
+    const annualDifference = monthlyDifference * 12;
+    const percentageDifference = monthlyLeadSpend > 0 ? (monthlyDifference / monthlyLeadSpend) * 100 : null;
+    return { monthlyLeadSpend, totalMarketing, customers, cac, revenue, grossProfit, contribution, roi, roas, breakEvenConversion, breakEvenLeadCost, subscriptionCost, monthlyDifference, annualDifference, percentageDifference };
   }, [values]);
 
   function update(key: FieldKey, next: string) {
@@ -111,8 +117,9 @@ export function Calculator() {
   ] as const;
 
   return (
-    <div className={styles.workspace}>
-      <form className={styles.inputPanel} aria-label="HVAC lead cost calculator inputs">
+    <div className={styles.calculatorStack}>
+      <div className={styles.workspace}>
+        <form className={styles.inputPanel} aria-label="HVAC lead cost calculator inputs">
         <div className={styles.panelHeader}><div><p className={styles.panelKicker}>INPUTS</p><h3>Your acquisition assumptions</h3></div><button type="button" className={styles.resetButton} onClick={reset}>Reset</button></div>
         <p className={styles.panelNote}>Use your actual channel and installation numbers when you have them. Empty or invalid values are treated as zero.</p>
         <div className={styles.fields}>
@@ -124,9 +131,9 @@ export function Calculator() {
             </label>
           ))}
         </div>
-      </form>
+        </form>
 
-      <section className={styles.resultsPanel} aria-labelledby="calculator-results-title" aria-live="polite">
+        <section className={styles.resultsPanel} aria-labelledby="calculator-results-title" aria-live="polite">
         <div className={styles.panelHeader}><div><p className={styles.panelKicker}>LIVE ESTIMATE</p><h3 id="calculator-results-title">Your marketing picture</h3></div><button type="button" className={styles.copyButton} onClick={copyResults}>{copied ? "Copied" : "Copy results"}</button></div>
         <div className={styles.metricGrid}>
           <div className={styles.metric}><span>Monthly marketing expenditure</span><strong>{money(result.totalMarketing)}</strong><small>Purchased leads plus additional expenses</small></div>
@@ -147,6 +154,41 @@ export function Calculator() {
           <div><span>Break-even cost per lead</span><strong>{money(result.breakEvenLeadCost)}</strong><small>{result.breakEvenLeadCost !== null && result.breakEvenLeadCost < 0 ? "Additional expenses exceed expected gross profit." : "Maximum modeled lead cost at this conversion rate."}</small></div>
         </div>
         <p className={styles.disclaimer}>These are directional estimates based on the assumptions entered. Contribution after marketing is not net profit because it excludes overhead, labor, financing, taxes, and other operating expenses.</p>
+        </section>
+      </div>
+
+      <section className={styles.comparison} aria-labelledby="comparison-title">
+        <div className={styles.comparisonHeader}>
+          <div>
+            <p className={styles.panelKicker}>A DIFFERENT ACQUISITION MODEL</p>
+            <h3 id="comparison-title">Stop paying for every lead.</h3>
+          </div>
+          <p>Compare your current purchased-lead expenditure with ResponseHVAC&apos;s flat $99 monthly subscription.</p>
+        </div>
+        <div className={styles.comparisonCards}>
+          <article className={styles.comparisonCard}>
+            <div className={styles.comparisonCardTop}><span>Traditional purchased leads</span><span className={styles.comparisonTag}>Your inputs</span></div>
+            <strong className={styles.comparisonSpend}>{money(result.monthlyLeadSpend)}<small>/month</small></strong>
+            <p className={styles.comparisonAnnual}>{money(result.monthlyLeadSpend * 12)} annual expenditure</p>
+            <ul><li>Pay for individual leads.</li><li>Variable monthly expenditure.</li><li>Costs increase with purchased-lead volume.</li></ul>
+          </article>
+          <article className={`${styles.comparisonCard} ${styles.comparisonCardFeatured}`}>
+            <div className={styles.comparisonCardTop}><span><BrandLogo className={styles.comparisonLogo} alt="ResponseHVAC" />ResponseHVAC</span><span className={styles.comparisonTag}>Flat subscription</span></div>
+            <strong className={styles.comparisonSpend}>$99<small>/month</small></strong>
+            <p className={styles.comparisonAnnual}>$1,188 annualized subscription cost</p>
+            <ul><li>Flat monthly subscription.</li><li>Property-based prospecting.</li><li>No per-lead purchase fees.</li><li>Five-day free trial.</li></ul>
+          </article>
+        </div>
+        <div className={styles.comparisonStats}>
+          <div><span>Monthly expenditure difference</span><strong>{money(result.monthlyDifference)}</strong><small>{result.monthlyDifference >= 0 ? "Purchased leads above subscription" : "Purchased leads below subscription"}</small></div>
+          <div><span>Annual expenditure difference</span><strong>{money(result.annualDifference)}</strong><small>{result.annualDifference >= 0 ? "At the entered monthly volume" : "At the entered monthly volume"}</small></div>
+          <div><span>Percentage expenditure difference</span><strong>{percentage(result.percentageDifference)}</strong><small>{result.monthlyLeadSpend > 0 ? "Compared with purchased-lead spend" : "Enter purchased-lead spend to compare"}</small></div>
+        </div>
+        <div className={styles.comparisonBars} aria-label="Monthly expenditure comparison">
+          <div className={styles.comparisonBarRow}><span>Purchased leads</span><div className={styles.comparisonBarTrack}><div className={`${styles.comparisonBar} ${styles.comparisonBarTraditional}`} style={{ width: `${Math.min((result.monthlyLeadSpend / Math.max(result.monthlyLeadSpend, result.subscriptionCost, 1)) * 100, 100)}%` }} /></div><strong>{money(result.monthlyLeadSpend)}</strong></div>
+          <div className={styles.comparisonBarRow}><span>ResponseHVAC</span><div className={styles.comparisonBarTrack}><div className={`${styles.comparisonBar} ${styles.comparisonBarResponse}`} style={{ width: `${Math.min((result.subscriptionCost / Math.max(result.monthlyLeadSpend, result.subscriptionCost, 1)) * 100, 100)}%` }} /></div><strong>$99</strong></div>
+        </div>
+        <div className={styles.comparisonFooter}><p>Compares purchased-lead expenditure with subscription fees. Prospecting costs and customer acquisition outcomes may differ.</p><Link href="/territory" className={styles.comparisonCta}>Start your 5-day free trial <span aria-hidden="true">→</span></Link></div>
       </section>
     </div>
   );
