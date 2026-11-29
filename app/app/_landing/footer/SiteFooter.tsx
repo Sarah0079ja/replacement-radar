@@ -15,6 +15,7 @@ const GROUPS = [
       { label: "How it works", href: "/#how-it-works" },
       { label: "Pricing", href: "/pricing" },
       { label: "How we know", href: "/how-we-know" },
+        { label: "Resources", href: "/resources" },
         { label: "Privacy Policy", href: "/privacy" },
         { label: "Terms of Service", href: "/terms" },
     ],

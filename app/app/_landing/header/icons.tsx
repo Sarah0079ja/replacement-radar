@@ -25,6 +25,12 @@ const PATHS: Record<IconName, ReactNode> = {
       <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
     </>
   ),
+  "book-open": (
+    <>
+      <path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H11v18H4.5A2.5 2.5 0 0 0 2 22z" />
+      <path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H13v18h6.5A2.5 2.5 0 0 1 22 22z" />
+    </>
+  ),
   "log-in": (
     <>
       <path d="m10 17 5-5-5-5" />

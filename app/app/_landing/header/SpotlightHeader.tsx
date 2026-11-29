@@ -17,6 +17,7 @@ const hostGrotesk = Host_Grotesk({ subsets: ["latin"], weight: ["400", "500"], d
  *  How it works (1) or Overview (0). */
 function sectionInView() {
   if (window.location.pathname === "/pricing") return 2;
+  if (window.location.pathname.startsWith("/resources") || window.location.pathname.startsWith("/guides") || window.location.pathname.startsWith("/compare") || window.location.pathname.startsWith("/tools")) return 3;
   const line = window.innerHeight * 0.45;
   const pricing = document.getElementById("pricing");
   if (pricing && pricing.getBoundingClientRect().top < line) return 2;
