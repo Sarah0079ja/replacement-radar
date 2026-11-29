@@ -3,6 +3,7 @@
 import { Host_Grotesk } from "next/font/google";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { BrandLogo } from "../../components/BrandLogo";
 import { BEAM_RES } from "./beam";
 import { mountSpotlightHeader } from "./controller";
 import { BEAM_H, BEAM_W } from "./geometry";
@@ -61,7 +62,7 @@ export function SpotlightHeader({ quiet = false }: { quiet?: boolean }) {
   return (
     <header className={`${styles.header} ${hostGrotesk.className} ${quiet ? styles.quiet : ""}`}>
       <Link href="/" className={styles.wordmark} aria-label="ResponseHVAC home">
-        <span className={styles.mark} aria-hidden="true" />
+        <BrandLogo className={styles.mark} />
         <span className={styles.wordmarkText}>ResponseHVAC</span>
       </Link>
       <div className={styles.stage}>

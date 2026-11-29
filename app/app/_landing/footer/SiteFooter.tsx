@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "../../components/BrandLogo";
 import styles from "./footer.module.css";
 
 // The marketing site's footer: the quiet end after the final CTA. Destinations mirror the floating nav
@@ -37,7 +38,7 @@ export function SiteFooter() {
         <div className={styles.top}>
           <div className={styles.brand}>
         <Link href="/" className={styles.wordmark} aria-label="ResponseHVAC home">
-              <span className={styles.mark} aria-hidden="true" />
+              <BrandLogo className={styles.mark} />
           ResponseHVAC
             </Link>
             <p>HVAC prospecting opportunities for Texas contractors.</p>

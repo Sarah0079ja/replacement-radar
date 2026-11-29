@@ -10,5 +10,6 @@
 ## Follow-up
 
 - Local Lighthouse homepage LCP remains variable at approximately 4.4–5.4 seconds under the throttled test profile, with median TBT around 223 ms on mobile and 239 ms on desktop. The remaining work is likely in the browser's throttled execution/paint path rather than the hero video transfer, which was removed from the critical Lighthouse window.
+- Live production Lighthouse recorded a high one-run mobile homepage TBT of 10.3 seconds. This remains a follow-up investigation and was not changed during the branding release.
 - Lighthouse's local trace included a `RootCauses`/`TraceElements` error while attributing the LCP element (`frame_sequence` was undefined). Re-run against the deployed production build before making further hero changes.
 - Consider a separately scoped investigation of remaining route JavaScript and paint timing if production measurements continue to miss the LCP/TBT targets.
