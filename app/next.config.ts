@@ -44,6 +44,25 @@ const nextConfig: NextConfig = {
   // segment config and must not be statically cached.
   cacheComponents: false,
   partialPrefetching: false,
+  async redirects() {
+    return [
+      {
+        source: "/guides/hvac-customer-acquisition-cost",
+        destination: "/tools/hvac-lead-cost-calculator",
+        permanent: true,
+      },
+      {
+        source: "/compare/hvac-lead-generation-alternatives",
+        destination: "/compare/purchased-leads-vs-proactive-prospecting",
+        permanent: true,
+      },
+      {
+        source: "/compare/servicetitan-vs-housecall-pro-vs-jobber-for-small-hvac-shops",
+        destination: "/compare",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

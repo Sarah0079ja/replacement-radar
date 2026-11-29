@@ -17,7 +17,9 @@ export const metadata: Metadata = {
     url: "https://responsehvac.com/tools/hvac-lead-cost-calculator",
     siteName: "ResponseHVAC",
     type: "website",
+    images: [{ url: "https://responsehvac.com/resources/featured-tool-lead-cost-roi-calculator.png", width: 1200, height: 630, alt: "ResponseHVAC tool: HVAC Lead Cost and ROI Calculator" }],
   },
+  twitter: { card: "summary_large_image", images: ["https://responsehvac.com/resources/featured-tool-lead-cost-roi-calculator.png"] },
 };
 
 const faqs = [

@@ -4,6 +4,8 @@ import { LegalCallout, LegalList, LegalPage, LegalSection } from "../legal/Legal
 export const metadata: Metadata = {
   title: "Terms of Service | ResponseHVAC",
   description: "Terms governing use of ResponseHVAC.",
+  alternates: { canonical: "/terms" },
+  openGraph: { title: "Terms of Service | ResponseHVAC", description: "Terms governing use of ResponseHVAC.", url: "https://responsehvac.com/terms", siteName: "ResponseHVAC", type: "website" },
 };
 
 export default function TermsPage() {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ResourceArticle as Article } from "../content/resources";
 import styles from "./resources.module.css";
 
@@ -20,6 +21,15 @@ export function ResourceArticle({ resource }: { resource: Article }) {
     "@type": "FAQPage",
     mainEntity: resource.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
   };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "ResponseHVAC", item: "https://responsehvac.com/" },
+      { "@type": "ListItem", position: 2, name: "Resources", item: "https://responsehvac.com/resources" },
+      { "@type": "ListItem", position: 3, name: resource.title, item: `https://responsehvac.com/${resource.kind === "compare" ? "compare" : "guides"}/${resource.slug}` },
+    ],
+  };
 
   return (
     <>
@@ -28,6 +38,7 @@ export function ResourceArticle({ resource }: { resource: Article }) {
         <h1>{resource.title}</h1>
         <p className={styles.articleDescription}>{resource.description}</p>
         <div className={styles.articleMeta}>Published {resource.publishedAt} · Updated {resource.updatedAt} · {resource.attribution}</div>
+        {resource.featuredImage && <Image className={styles.articleImage} src={resource.featuredImage} alt={`${resource.title} featured illustration`} width={1200} height={630} priority />}
         <div className={styles.articleGrid}>
           <aside className={styles.articleAside}>
             <p className={styles.asideLabel}>On this page</p>
@@ -46,6 +57,7 @@ export function ResourceArticle({ resource }: { resource: Article }) {
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     </>
   );
 }

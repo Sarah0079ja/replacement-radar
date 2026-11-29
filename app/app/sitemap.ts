@@ -12,10 +12,10 @@ const publicPages = [
   "/compare",
   "/tools/hvac-lead-cost-calculator",
   "/guides/permit-data-for-hvac-sales",
-  "/guides/hvac-customer-acquisition-cost",
   "/guides/find-hvac-replacement-opportunities",
-  "/compare/hvac-lead-generation-alternatives",
-  "/compare/servicetitan-vs-housecall-pro-vs-jobber-for-small-hvac-shops",
+  "/guides/generate-hvac-leads-without-buying-leads",
+  "/guides/hvac-prospecting-software",
+  "/compare/purchased-leads-vs-proactive-prospecting",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

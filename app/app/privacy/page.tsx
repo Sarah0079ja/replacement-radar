@@ -4,6 +4,8 @@ import { LegalCallout, LegalList, LegalPage, LegalSection } from "../legal/Legal
 export const metadata: Metadata = {
   title: "Privacy Policy | ResponseHVAC",
   description: "How ResponseHVAC and Rynith, Inc. handle information.",
+  alternates: { canonical: "/privacy" },
+  openGraph: { title: "Privacy Policy | ResponseHVAC", description: "How ResponseHVAC and Rynith, Inc. handle information.", url: "https://responsehvac.com/privacy", siteName: "ResponseHVAC", type: "website" },
 };
 
 export default function PrivacyPage() {

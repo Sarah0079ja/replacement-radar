@@ -2,9 +2,11 @@ import { SpotlightHeader } from "../_landing/header/SpotlightHeader";
 import { FinalCta, LandingFooter, Pricing } from "../_landing/pricing/Pricing";
 import styles from "../_landing/landing.module.css";
 
-export const metadata = {
-  title: "Pricing: ResponseHVAC",
-  description: "One plan for Texas HVAC contractors: $99/month after a 5-day free trial. Cancel anytime.",
+export const metadata: Metadata = {
+  title: "ResponseHVAC Pricing: $99/Month",
+  description: "One ResponseHVAC plan for HVAC contractors: $99/month after a five-day free trial. See what is included.",
+  alternates: { canonical: "/pricing" },
+  openGraph: { title: "ResponseHVAC Pricing: $99/Month", description: "One ResponseHVAC plan for HVAC contractors: $99/month after a five-day free trial.", url: "https://responsehvac.com/pricing", siteName: "ResponseHVAC", type: "website" },
 };
 
 export default function PricingPage() {
@@ -28,3 +30,4 @@ export default function PricingPage() {
     </div>
   );
 }
+import type { Metadata } from "next";

@@ -11,9 +11,21 @@ The public Resources section is built from a small typed content registry rather
 - `/compare/[slug]` — comparison detail pages
 - `/tools/hvac-lead-cost-calculator` — existing free calculator
 
+## Initial publishing wave
+
+The initial five approved articles are:
+
+- `/guides/find-hvac-replacement-opportunities`
+- `/guides/generate-hvac-leads-without-buying-leads`
+- `/compare/purchased-leads-vs-proactive-prospecting`
+- `/guides/hvac-prospecting-software`
+- `/guides/permit-data-for-hvac-sales`
+
+The CAC guide and the ServiceTitan/Housecall Pro/Jobber comparison are reserved for a later publishing wave. Legacy URLs for those topics redirect to the current calculator or comparison directory where appropriate.
+
 ## Adding an article
 
-Add a `ResourceArticle` entry to `app/app/content/resources.ts`. Include its slug, title, description, SEO metadata, attribution, dates, optional `featuredImage`, category, sections, FAQs, related links, and product CTA. Add the slug to the appropriate `guides` or `comparisons` list. The existing dynamic route will generate the page, canonical metadata, Open Graph metadata, Article/FAQ structured data, table of contents, and related-resource links.
+Add a `ResourceArticle` entry to `app/app/content/resources.ts`. Include its slug, title, description, SEO metadata, attribution, dates, `featuredImage`, sections, FAQs, related links, and product CTA. Put the corresponding 1200×630 branded image in `app/public/resources/` and use its public path in `featuredImage`. Add the slug to the appropriate `guides` or `comparisons` list. The existing dynamic route will generate the page, canonical metadata, Open Graph metadata, Article/Breadcrumb/FAQ structured data, table of contents, and related-resource links.
 
 Use verified product language and source citations. Do not add unsupported customer results, guarantees, exclusivity claims, or industry statistics.
 
