@@ -53,3 +53,35 @@
 .comparisonCta:focus-visible { outline:2px solid #fe6501; outline-offset:3px; }
 @media (max-width:900px) { .workspace { grid-template-columns:1fr; }.articleGrid { grid-template-columns:repeat(2,1fr); }.productSection { grid-template-columns:1fr; gap:32px; }.productActions { display:flex; flex-wrap:wrap; align-items:center; }.comparisonHeader { align-items:start; flex-direction:column; gap:10px; } }
 @media (max-width:620px) { .hero { padding-top:128px; padding-bottom:54px; }.hero h1 { font-size:42px; }.heroCopy { font-size:16px; }.calculatorSection,.education,.productSection,.faq { padding-left:16px; padding-right:16px; }.inputPanel,.resultsPanel,.comparison { padding:18px; }.metricGrid { grid-template-columns:1fr 1fr; }.metric { min-height:118px; }.metric strong { font-size:21px; }.barRow { grid-template-columns:1fr 74px; gap:7px; }.barRow > span { grid-column:1 / -1; }.barRow > strong { grid-column:2; grid-row:2; }.barTrack { grid-column:1; grid-row:2; }.secondaryResults { grid-template-columns:1fr 1fr; }.articleGrid { grid-template-columns:1fr; }.productActions { display:grid; }.primaryCta { justify-content:space-between; width:100%; }.faqList summary { padding-right:20px; }.comparisonCards,.comparisonStats { grid-template-columns:1fr; }.comparisonCard { padding:18px; }.comparisonBarRow { grid-template-columns:1fr 74px; gap:7px; }.comparisonBarRow > span { grid-column:1 / -1; }.comparisonBarTrack { grid-column:1; grid-row:2; }.comparisonBarRow > strong { grid-column:2; grid-row:2; }.comparisonFooter { align-items:stretch; flex-direction:column; gap:14px; }.comparisonCta { justify-content:space-between; } }
+
+/* Keep the calculator aligned with the homepage's dark product system. */
+.calculatorSection { background:#070908; color:#eef2ee; }
+.sectionIntro > p:last-child { color:rgba(238,242,238,.64); }
+.inputPanel,.resultsPanel { border-color:rgba(238,242,238,.14); background:#0a0d0c; box-shadow:0 20px 50px rgba(0,0,0,.24); }
+.resultsPanel { background:#0d1712; }
+.panelKicker,.calculatorSection .eyebrow,.education .eyebrow,.faq .eyebrow { color:#5fe39a; }
+.panelNote { color:rgba(238,242,238,.54); }
+.resetButton,.copyButton { border-color:rgba(238,242,238,.22); background:transparent; color:#eef2ee; }
+.resetButton:hover,.copyButton:hover { background:rgba(95,227,154,.08); }
+.fieldLabel { color:rgba(238,242,238,.8); }
+.inputWrap { border-color:rgba(238,242,238,.24); background:rgba(238,242,238,.045); color:rgba(238,242,238,.68); }
+.inputWrap:focus-within { border-color:#5fe39a; box-shadow:0 0 0 3px rgba(95,227,154,.14); }
+.inputWrap input { color:#eef2ee; }
+.help { color:rgba(238,242,238,.5); }
+.metric { border-color:rgba(238,242,238,.14); background:#0a0d0c; }
+.metric > span,.barRow > span,.secondaryResults span { color:rgba(238,242,238,.62); }
+.metric strong,.barRow > strong,.secondaryResults strong { color:#eef2ee; }
+.metric small,.chartHeader span,.secondaryResults small { color:rgba(238,242,238,.46); }
+.metricPositive { border-color:rgba(95,227,154,.45); }.metricPositive strong { color:#5fe39a; }
+.metricNegative { border-color:rgba(254,101,1,.48); }.metricNegative strong { color:#fe8b54; }
+.chart,.secondaryResults { border-color:rgba(238,242,238,.14); }
+.barTrack,.comparisonBarTrack { background:rgba(238,242,238,.12); }
+.disclaimer { background:rgba(217,160,91,.09); color:#e7c98f; }
+.education { background:#0a0d0c; color:#eef2ee; }
+.educationIntro > p:last-child,.articleGrid p { color:rgba(238,242,238,.62); }
+.articleGrid article { border-color:rgba(95,227,154,.55); }
+.faq { background:#070908; color:#eef2ee; }
+.faqList { border-color:rgba(238,242,238,.14); }.faqList details { border-color:rgba(238,242,238,.14); }.faqList summary { color:#eef2ee; }.faqList summary::after { color:#5fe39a; }.faqList details p { color:rgba(238,242,238,.62); }
+.comparison { border-color:rgba(95,227,154,.3); background:#0d1712; color:#eef2ee; }
+.comparisonHeader > p,.comparisonCardTop,.comparisonCard ul,.comparisonAnnual,.comparisonFooter p,.comparisonBarRow > span { color:rgba(238,242,238,.62); }
+.comparisonCard { border-color:rgba(238,242,238,.14); background:#0a0d0c; }.comparisonCardFeatured { border-color:rgba(95,227,154,.55); background:#0d1712; }.comparisonTag { color:#5fe39a; }.comparisonSpend,.comparisonStats strong,.comparisonBarRow > strong { color:#eef2ee; }.comparisonSpend small,.comparisonStats span,.comparisonStats small { color:rgba(238,242,238,.5); }.comparisonStats > div,.comparisonBars { border-color:rgba(238,242,238,.14); }.comparisonCta { background:#fff; color:#111; }.comparisonCta:hover { background:#dff3ed; }

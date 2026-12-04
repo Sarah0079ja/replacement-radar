@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import { SpotlightHeader } from "./_landing/header/SpotlightHeader";
 import { HeroFilm } from "./_landing/hero/HeroFilm";
 import { LeadCostPromo } from "./_landing/lead-cost/LeadCostPromo";
+import { VslSection } from "./_landing/vsl/VslSection";
 import styles from "./_landing/landing.module.css";
 
 const HowItWorks = dynamic(() => import("./_landing/how/HowItWorks").then((module) => module.HowItWorks));
@@ -29,6 +30,7 @@ export default function LandingPage() {
         <HeroFilm />
         <HowItWorks />
         <LeadCostPromo />
+        <VslSection />
         <Pricing />
         <ProductProof />
         <WorkTheList />
