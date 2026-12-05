@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     url: "https://responsehvac.com",
     siteName: "ResponseHVAC",
     type: "website",
-    images: [{ url: "/resources/og-default-responsehvac.png?v=2", width: 1200, height: 630, alt: "ResponseHVAC — Reach customers first. Close more deals. Property-based HVAC prospecting software." }],
+    images: [{ url: "/resources/og-default-responsehvac-v2.png", width: 1200, height: 630, alt: "ResponseHVAC — Reach customers first. Close more deals. Property-based HVAC prospecting software." }],
   },
-  twitter: { card: "summary_large_image", images: ["/resources/og-default-responsehvac.png?v=2"] },
+  twitter: { card: "summary_large_image", images: ["/resources/og-default-responsehvac-v2.png"] },
 };
 
 export default function RootLayout({

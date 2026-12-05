@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   title: "HVAC Resources, Guides and Tools | ResponseHVAC",
   description: "Practical HVAC prospecting guides, comparisons and free tools for contractors deciding which homes to work first.",
   alternates: { canonical: "/resources" },
-  openGraph: { title: "HVAC Resources, Guides and Tools | ResponseHVAC", description: "Practical HVAC prospecting guides, comparisons and free tools for contractors.", url: "https://responsehvac.com/resources", siteName: "ResponseHVAC", type: "website", images: [{ url: "https://responsehvac.com/resources/og-default-responsehvac.png?v=2", width: 1200, height: 630, alt: "ResponseHVAC resources" }] },
-  twitter: { card: "summary_large_image", images: ["https://responsehvac.com/resources/og-default-responsehvac.png?v=2"] },
+  openGraph: { title: "HVAC Resources, Guides and Tools | ResponseHVAC", description: "Practical HVAC prospecting guides, comparisons and free tools for contractors.", url: "https://responsehvac.com/resources", siteName: "ResponseHVAC", type: "website", images: [{ url: "https://responsehvac.com/resources/og-default-responsehvac-v2.png", width: 1200, height: 630, alt: "ResponseHVAC resources" }] },
+  twitter: { card: "summary_large_image", images: ["https://responsehvac.com/resources/og-default-responsehvac-v2.png"] },
 };
 
 export default function ResourcesPage() {

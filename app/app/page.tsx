@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   title: "HVAC Prospecting Software | ResponseHVAC",
   description: "ResponseHVAC helps HVAC contractors prioritize residential properties worth contacting using available property and HVAC-related evidence.",
   alternates: { canonical: "/" },
-  openGraph: { title: "HVAC Prospecting Software | ResponseHVAC", description: "Prioritize residential HVAC prospecting opportunities with available property and HVAC-related evidence.", url: "https://responsehvac.com", siteName: "ResponseHVAC", type: "website", images: [{ url: "https://responsehvac.com/resources/og-default-responsehvac.png?v=2", width: 1200, height: 630, alt: "ResponseHVAC — Reach customers first. Close more deals." }] },
-  twitter: { card: "summary_large_image", images: ["https://responsehvac.com/resources/og-default-responsehvac.png?v=2"] },
+  openGraph: { title: "HVAC Prospecting Software | ResponseHVAC", description: "Prioritize residential HVAC prospecting opportunities with available property and HVAC-related evidence.", url: "https://responsehvac.com", siteName: "ResponseHVAC", type: "website", images: [{ url: "https://responsehvac.com/resources/og-default-responsehvac-v2.png", width: 1200, height: 630, alt: "ResponseHVAC — Reach customers first. Close more deals." }] },
+  twitter: { card: "summary_large_image", images: ["https://responsehvac.com/resources/og-default-responsehvac-v2.png"] },
 };
 
 export default function LandingPage() {
