@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   title: "HVAC Prospecting Software | ResponseHVAC",
   description: "ResponseHVAC helps HVAC contractors prioritize residential properties worth contacting using available property and HVAC-related evidence.",
   alternates: { canonical: "/" },
-  openGraph: { title: "HVAC Prospecting Software | ResponseHVAC", description: "Prioritize residential HVAC prospecting opportunities with available property and HVAC-related evidence.", url: "https://responsehvac.com", siteName: "ResponseHVAC", type: "website", images: [{ url: "https://responsehvac.com/resources/og-default-responsehvac-v2.png", width: 1200, height: 630, alt: "ResponseHVAC — Reach customers first. Close more deals." }] },
-  twitter: { card: "summary_large_image", images: ["https://responsehvac.com/resources/og-default-responsehvac-v2.png"] },
+  openGraph: { title: "HVAC Prospecting Software | ResponseHVAC", description: "Prioritize residential HVAC prospecting opportunities with available property and HVAC-related evidence.", url: "https://responsehvac.com", siteName: "ResponseHVAC", type: "website", images: [{ url: "https://responsehvac.com/resources/og-responsehvac-reach-customers-v1.png", width: 1200, height: 630, alt: "ResponseHVAC — Reach customers first. Close more deals." }] },
+  twitter: { card: "summary_large_image", images: ["https://responsehvac.com/resources/og-responsehvac-reach-customers-v1.png"] },
 };
 
 export default function LandingPage() {
-  const organizationSchema = { "@context": "https://schema.org", "@type": "Organization", name: "ResponseHVAC", legalName: "Rynith, Inc.", url: "https://responsehvac.com", logo: "https://responsehvac.com/resources/og-default-responsehvac.png", contactPoint: { "@type": "ContactPoint", email: "support@responsehvac.com", contactType: "customer support" } };
+  const organizationSchema = { "@context": "https://schema.org", "@type": "Organization", name: "ResponseHVAC", legalName: "Rynith, Inc.", url: "https://responsehvac.com", logo: "https://responsehvac.com/responsehvac-logo.png", contactPoint: { "@type": "ContactPoint", email: "support@responsehvac.com", contactType: "customer support" } };
   const softwareSchema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "ResponseHVAC", applicationCategory: "BusinessApplication", operatingSystem: "Web", url: "https://responsehvac.com", description: "Property-based HVAC prospecting software that helps contractors prioritize residential opportunities using available property and HVAC-related evidence.", offers: { "@type": "Offer", price: "99", priceCurrency: "USD", description: "Five-day free trial, then $99/month." } };
   return (
     <div className={styles.page}>
