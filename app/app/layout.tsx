@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "ResponseHVAC: Know which homes to work first.",
+    title: "ResponseHVAC: Reach customers first. Close more deals.",
     description: "HVAC prospecting opportunities for Texas contractors.",
     url: "https://responsehvac.com",
     siteName: "ResponseHVAC",
     type: "website",
-    images: [{ url: "/resources/og-default-responsehvac.png", width: 1200, height: 630, alt: "ResponseHVAC — Know which homes to work first. Property-based HVAC prospecting software." }],
+    images: [{ url: "/resources/og-default-responsehvac.png?v=2", width: 1200, height: 630, alt: "ResponseHVAC — Reach customers first. Close more deals. Property-based HVAC prospecting software." }],
   },
-  twitter: { card: "summary_large_image", images: ["/resources/og-default-responsehvac.png"] },
+  twitter: { card: "summary_large_image", images: ["/resources/og-default-responsehvac.png?v=2"] },
 };
 
 export default function RootLayout({
